@@ -1,14 +1,16 @@
 Summary:	Provides settings to X11 applications via the XSETTINGS specification
 Name:		xsettingsd
-Version:	1.0.2
-Release:	4
+Version:	1.0.4
+Release:	1
 Group:		Graphical desktop/Other
 License:	BSD
-Url:		https://github.com/derat/xsettingsd
-Source0:	https://github.com/derat/xsettingsd/archive/v%{version}/%{name}-%{version}.tar.gz
+Url:		https://codeberg.org/derat/xsettingsd
+Source0:	https://codeberg.org/derat/xsettingsd/archive/v%{version}/%{name}-v%{version}.tar.gz
 Source1:	%{name}.conf
 BuildRequires:	cmake
+BuildRequires:	make
 BuildRequires:	pkgconfig(x11)
+BuildRequires:	pkgconfig(xfixes)
 %systemd_requires
 
 %description
@@ -39,7 +41,7 @@ install -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/%{name}/%{name}.conf
 %systemd_user_postun %{name}.service
 
 %files
-%doc COPYING README.md
+%doc LICENSE README.md
 %dir %{_sysconfdir}/%{name}
 %config(noreplace) %{_sysconfdir}/%{name}/%{name}.conf
 %{_bindir}/%{name}
